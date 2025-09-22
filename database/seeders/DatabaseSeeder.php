@@ -13,8 +13,29 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Eseguiamo prima il seeder per ruoli e permessi
+        $this->call(RolePermissionSeeder::class);
 
+        // Creiamo alcuni utenti di test
+        $admin = User::factory()->create([
+            'name' => 'Admin User',
+            'email' => 'admin@example.com',
+        ]);
+        $admin->assignRole('admin');
+
+        $instructor = User::factory()->create([
+            'name' => 'Instructor User',
+            'email' => 'instructor@example.com',
+        ]);
+        $instructor->assignRole('instructor');
+
+        $student = User::factory()->create([
+            'name' => 'Student User',
+            'email' => 'student@example.com',
+        ]);
+        $student->assignRole('student');
+
+        // Utente di test generico
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
